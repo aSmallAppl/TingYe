@@ -1,0 +1,39 @@
+article:has(#pdfTools:not([hidden])) { grid-template-columns:minmax(0,1fr); grid-template-rows:48px minmax(0,1fr) 54px }
+.crumb:has(#pdfTools:not([hidden])) { width:100%; padding:0 8px; justify-content:center }
+.crumb:has(#pdfTools:not([hidden])) :is(#section,#chapter) {display:none}
+#pdfTools {display:flex; align-items:center; gap:4px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+#pdfTools button {padding:4px 8px; min-height:30px}
+#pdfPage {width:54px; margin:0; padding:3px; border:1px solid var(--rule); border-radius:6px; background:var(--ui); color:var(--ink); text-align:center; appearance:textfield}
+#pdfPage::-webkit-inner-spin-button {appearance:none}
+#pdfCount {white-space:nowrap; margin-right:6px}
+#pdfFit {min-width:48px; color:var(--ink)}
+#pdfTools :is(#pdfMinus,#pdfPlus) {font-size:19px; line-height:1}
+#pdfCrop {margin-left:4px; color:var(--accent); background:var(--light)}
+#pdfCrop[aria-pressed=true] {background:var(--accent);color:var(--ui)}
+.pdf-scroll {position:absolute; inset:0; overflow:auto; scrollbar-gutter:stable; background:color-mix(in srgb,var(--paper),var(--ink) 6%); padding:8px 0; overscroll-behavior:contain}
+.pdf-scroll[aria-busy] {cursor:progress}
+.pdf-scroll[aria-busy] .pdf-sheet {pointer-events:none; opacity:.65}
+.pdf-sheet {position:relative; margin:auto; overflow:hidden; background:white; box-shadow:0 1px 6px #14231f24}
+.pdf-sheet canvas {display:block; width:100%; height:100%; user-select:none}
+.pdf-text {position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden; line-height:1; text-size-adjust:none; forced-color-adjust:none; color:transparent; cursor:default; user-select:text}
+.pdf-text span {position:absolute; white-space:pre; transform-origin:0 0; font-size:calc(var(--font-height)*var(--min-font-size,1)); transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size,1))); cursor:inherit}
+.pdf-text ::selection {background:#57a8ef65; color:transparent}
+.selecting .pdf-text {cursor:text}
+.pdf-text ::highlight(focus) {background-color:#eeb24d66}
+.pdf-text ::highlight(tap) {background-color:#ffb840a1}
+.pdf-text ::highlight(pdf-saved) {background-color:#f0be473d}
+.pdf-text ::highlight(study-studying) {text-decoration:underline #356ddd95}
+.pdf-text ::highlight(study-other) {text-decoration:underline #8b46bb35}
+.pdf-sheet.cropping {cursor:crosshair; user-select:none; touch-action:none}
+.cropping .pdf-text {pointer-events:none; visibility:hidden}
+.pdf-box {position:absolute; pointer-events:none; border:2px solid #167060; box-shadow:0 0 0 9000px #0b21244a}
+#cropPreview {width:100%; max-height:36vh; object-fit:contain; background:white; border-radius:6px; border:1px solid var(--rule)}
+#cropNotice {color:var(--rust)}
+#settings.pdf-settings label:has(#size,#line,#family) {display:none}
+@media(max-width:920px) {
+    body[data-view=reader]:not(.immersive):has(.pdf-scroll) {--rail:68px}
+    body[data-view=reader]:has(.pdf-scroll) #routes span {display:none}
+    body[data-view=reader]:has(.pdf-scroll) #logo .brand {font-size:0; padding:0}
+    body[data-view=reader]:has(.pdf-scroll) #liveBadge {font-size:0; padding:0}
+    body[data-view=reader]:has(.pdf-scroll) #slim {visibility:hidden}
+}

@@ -1,0 +1,65 @@
+.dict-tools, .dict-tabs, .dict-pictures {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 9px 0;
+}
+.dict-ipa {
+    font: 17px/1.35 Georgia, serif;
+    color: var(--muted);
+    margin-right: auto;
+}
+.dict-tools button, .dict-pictures button, .item .dict-tools button, .item .dict-pictures button {
+    padding: 4px 8px;
+    margin: 0;
+    color: var(--accent);
+    background: var(--light);
+    font-size: 13px;
+}
+.dict-tabs {
+    border-bottom: 1px solid var(--rule);
+    gap: 0;
+}
+.dict-tabs button, .item .dict-tabs button {
+    flex: 1;
+    border-radius: 0;
+    padding: 7px 3px;
+    margin: 0;
+    font-size: 14px;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+}
+.dict-tabs button[aria-pressed=true], .dict-tabs button:hover {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+}
+.dict-body {
+    max-height: min(33vh, 320px);
+    overflow: auto;
+    font-size: 15px;
+    line-height: 1.65;
+    scrollbar-width: thin;
+}
+.dict-fallback { white-space: pre-line }
+.dict-sense { padding: 4px 5px 6px 0 }
+.dict-sense + .dict-sense, .dict-head { border-top: 1px solid var(--rule); padding-top: 10px }
+.dict-head { display: block; color: var(--accent); font: bold 19px Georgia }
+.dict-sense .sense-num { font: italic 16px Georgia; color: var(--rust); margin-right: 7px }
+.dict-sense .english { font: 17px/1.45 Georgia, serif; margin-top: 4px }
+.dict-sense .usage { font: italic 16px/1.4 Georgia, serif; color: var(--accent) }
+.dict-sense .examples { margin: 5px 0; color: var(--accent) }
+.examples .english { color: var(--ink) }
+.examples .chinese { color: var(--muted); font-size: 14px; margin-bottom: 8px }
+#illustration { width: fit-content; max-width: 92vw; max-height: 93vh; padding: 10px }
+#illustration button { margin-left: auto; display: block }
+#illustration img { display: block; max-width: 85vw; max-height: 80vh; object-fit: contain }
+
+.local-sense { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:6px 0; }
+.local-sense button { margin:0; font-size:14px; padding:5px 10px; color:var(--accent); background:var(--light); }
+.local-sense select { max-width:100%; min-width:0; flex:1 1 145px; text-overflow:ellipsis; }
+.local-summary { width:100%; color:var(--accent); line-height:1.5; font-size:15px; }
+
+.dict-body .sense-match { background:var(--light); border-left:3px solid var(--accent); padding-left:9px; }

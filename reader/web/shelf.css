@@ -1,0 +1,62 @@
+#library { max-width:1260px; padding-top:32px }
+#library .space-head { margin-bottom:20px }
+#library #import { padding:9px 16px; color:white }
+#featured {
+    display:flex; width:100%; gap:30px; justify-content:flex-start; text-align:left;
+    padding:22px 34px; border-radius:16px; color:#fff9e8; white-space:normal;
+    background:#174c45 url('cove.svg') right center / auto 100% no-repeat;
+}
+#featured .book-cover { width:108px; flex:none; transform:rotate(-4deg); box-shadow:0 8px 18px #062b2b80 }
+.feature-copy { display:grid; justify-items:start; min-width:0; width:60%; gap:5px }
+.feature-label { font-size:13px; letter-spacing:2px; color:#f7d195 }
+.feature-title,.feature-detail { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.feature-title { font:600 clamp(23px,2.4vw,32px)/1.4 Georgia,'Microsoft YaHei UI',serif; text-shadow:0 1px 8px #123f39 }
+.feature-detail { font-size:14px; color:#d1e5db }
+.feature-link { background:#fff1ce; color:#16483f; border-radius:8px; font-weight:600; margin-top:13px; padding:7px 16px }
+#featured:hover .feature-link { background:#ffda95 }
+.shelf-tools { display:flex; align-items:center; gap:12px; margin:30px 0 22px }
+#bookCount,#noBooks { color:var(--muted); font-size:14px }
+#library :is(input,select) { border:1px solid var(--rule); border-radius:9px; padding:7px 12px; background:var(--ui); font-size:14px }
+#bookSearch { margin-left:auto; width:clamp(140px,20vw,245px); min-width:0 }
+#books { display:grid; grid-template-columns:repeat(auto-fill,minmax(146px,1fr)); gap:32px clamp(22px,3vw,42px); align-items:start }
+.book-card {
+    display:flex; flex-direction:column; align-items:stretch; padding:0; min-width:0; gap:5px;
+    text-align:left; white-space:normal; border-radius:5px; outline-offset:6px;
+}
+.book-card:hover { background:transparent }
+.book-cover {
+    display:flex; position:relative; flex-direction:column; align-items:center; justify-content:center;
+    aspect-ratio:2/3; width:100%; overflow:hidden; container-type:inline-size;
+    border-radius:3px 7px 7px 3px; box-shadow:0 2px 3px #291a1020, 0 8px 14px -5px #291a1040;
+    background:var(--cloth,#305869); color:#fff4db; transition:transform .2s, box-shadow .2s;
+}
+.book-cover[data-tone="1"] { --cloth:#923f31 }
+.book-cover[data-tone="2"] { --cloth:#315849 }
+.book-cover[data-tone="3"] { --cloth:#735674 }
+.book-cover[data-tone="4"] { --cloth:#995e31 }
+.book-cover[data-tone="5"] { --cloth:#394669 }
+.book-card:is(:hover,:focus-visible) .book-cover { transform:translateY(-4px); box-shadow:0 12px 21px -6px #291a104d }
+.book-cover img { width:100%; height:100%; position:absolute; inset:0; object-fit:fill }
+.book-cover::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0003,transparent 2%,#0002 4%,#fff2 5%,transparent 8%,transparent 98%,#0001) }
+.jacket-label { font:7cqw Georgia; letter-spacing:.25em; margin:0 0 10cqw; color:#f4d8a1 }
+.jacket-title {
+    font:600 13cqw/1.16 Georgia,'Songti SC',SimSun,serif; text-align:center; overflow-wrap:anywhere;
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; padding:0 9%;
+}
+.jacket-art { height:24cqw; width:24cqw; margin-top:15cqw; border:1px solid #f4d8a1; border-radius:50%; box-shadow:inset 6cqw -4cqw #f4d8a1 }
+.book-name { font-weight:600; margin-top:8px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.book-detail { color:var(--muted); font-size:13px }
+.book-progress { background:var(--rule); border-radius:4px; height:3px; overflow:hidden; margin-top:3px }
+.book-progress span { display:block; height:100%; background:var(--accent) }
+.add-book .book-cover { background:var(--soft); color:var(--muted); border:1px dashed var(--muted); border-radius:8px; box-shadow:none; gap:4px }
+.add-book:hover .book-cover { color:var(--accent); border-color:var(--accent); background:var(--light) }
+.add-book .book-cover::after { display:none }
+.add-plus { font:300 36px/1.2 'Segoe UI',sans-serif }
+@media (max-width:880px) {
+    #featured { padding:20px 23px; gap:20px }
+    .feature-copy { width:55% }
+    #books { grid-template-columns:repeat(auto-fill,minmax(128px,1fr)) }
+}
+@media (prefers-reduced-motion:reduce) {
+    .book-cover { transition:none }
+}

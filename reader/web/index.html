@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>听页</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="dictionary.css" />
+        <link rel="stylesheet" href="center.css" />
+        <link rel="stylesheet" href="shell.css" />
+        <link rel="stylesheet" href="shelf.css" />
+        <link rel="stylesheet" href="pdf-view.css" />
+        <script type="module" src="app.js"></script>
+    </head>
+    <body class="starting">
+        <nav id="rail" aria-label="主导航" hidden>
+            <div id="logo"></div>
+            <div id="routes"></div>
+            <div id="liveBadge" hidden><i></i>听写中</div>
+            <button id="slim" aria-label="收起或展开导航" title="收起或展开导航" data-icon="panel"></button>
+        </nav>
+        <div id="workspace" hidden>
+            <div id="homePage" class="space" hidden>
+                <div class="space-head"><div><small id="today"></small><h1>学习概览</h1></div>
+                <button data-to="shelf" class="outline" data-icon="books">我的书架</button></div>
+                <div class="home-grid">
+                    <div class="reading-card">
+                        <small>上次阅读</small><h2 id="homeTitle"></h2><div id="homeChapter"></div>
+                        <button id="resume">继续阅读　→</button>
+                    </div>
+                    <div class="daily-card sheet">
+                        <b>今日复习</b><div class="big-count"><strong id="dueCount">–</strong> 张待复习</div>
+                        <small id="dueSummary"></small><button class="filled" data-to="review">进入复习　→</button>
+                    </div>
+                </div>
+                <div class="session-row sheet">
+                    <div class="wave-icon" aria-hidden="true"></div><div><b id="gameHeading">听写字幕</b>
+                    <div id="recentCaption">实时听写应用音频，回放原声，点词查义</div></div>
+                    <button data-to="game" class="outline">打开听写　→</button>
+                </div>
+                <div class="space-head"><h2>最近处理</h2><button data-to="words">全部词汇　→</button></div>
+                <div id="homeWords" class="sheet"></div>
+            </div>
+            <section id="library" class="space" aria-label="我的书架" hidden>
+                <div class="space-head">
+                    <h1>我的书架</h1>
+                    <div class="pair">
+                        <button id="paste" class="outline">粘贴英文</button>
+                        <button class="filled" id="import" data-icon="plus" title="PDF 最大 256 MB，EPUB 或 UTF-8 TXT 最大 80 MB">导入书籍</button>
+                    </div>
+                </div>
+                <button id="featured"></button>
+                <div class="shelf-tools">
+                    <h2>全部书籍</h2><span id="bookCount"></span>
+                    <input id="bookSearch" type="search" placeholder="搜索书名" aria-label="搜索书名" />
+                    <select id="bookSort" aria-label="书架排序">
+                        <option value="recent">最近阅读</option>
+                        <option value="title">书名排序</option>
+                    </select>
+                </div>
+                <div id="books"></div>
+                <p id="noBooks" hidden>没有匹配的书籍，试试其他书名。</p>
+            </section>
+            <div id="gamePage" class="space" hidden>
+                <div class="space-head"><h1>听写字幕</h1><div class="hub-line"><small id="engineLabel"></small>
+                    <button data-config="voice" class="outline">识别设置</button></div></div>
+                <div id="deviceBar" class="hub-line">
+                    <select id="audioSource" aria-label="音频来源"><option>正在连接本机音频…</option></select>
+                    <input id="pid" type="number" placeholder="进程 PID" min="1" hidden>
+                    <button id="rescan" class="outline">刷新</button>
+                    <button class="filled" id="capture" disabled>开始听写</button>
+                    <label><input id="floating" type="checkbox"> 悬浮字幕</label>
+                </div>
+                <div id="engineError" role="status" hidden></div>
+                <div class="game-layout">
+                    <div class="transcript">
+                        <div class="now-playing">
+                            <div class="hub-line spread"><span id="gameStatus">正在连接…</span><div id="meter"></div></div>
+                            <div id="liveText"></div>
+                            <div id="fixForm" hidden><textarea id="fixText" rows="3" maxlength="1600"></textarea><button id="fixOK">保存副本</button><button id="fixCancel">取消</button></div>
+                            <div class="hub-line spread"><small id="gameStamp"></small><button id="fix">修正</button></div>
+                            <div class="hub-line transport">
+                                <button id="playLine" class="audio-cue" data-icon="sound">原声</button>
+                                <select id="speed" aria-label="播放速度"><option>0.75×</option><option>1×</option><option>1.25×</option></select>
+                                <button id="pin">锁定本句</button><button id="listenBack" class="audio-cue">回听 15 秒</button>
+                                <button id="stopSound" hidden>停止播放</button>
+                            </div>
+                        </div>
+                        <div class="hub-line spread transcript-head"><b>字幕记录 <small id="lineCount"></small></b><button id="overlayStudy">悬浮窗学习</button></div>
+                        <div id="lineHistory"></div>
+                    </div>
+                    <div class="sheet game-detail">
+                        <form id="gameSearch"><input type="search" maxlength="120" placeholder="点选字幕中的词，或输入英文" aria-label="字幕查词"><button>查词</button></form>
+                        <div id="gameWord" hidden>
+                            <div class="hub-line spread"><h2 id="gameTerm"></h2><button id="gameProfile">词条档案　→</button></div>
+                            <div id="gameDictionary"></div>
+                            <div class="hub-line" id="gameStates"></div>
+                        </div>
+                        <div class="hub-line spread"><h3>AI 讲解</h3><button id="clearGameChat">新对话</button></div>
+                        <label class="chat-model" hidden>本次对话<select id="gameChatModel" aria-label="字幕对话模型"></select></label>
+                        <div id="gamePresets" class="hub-line"></div><div id="gameAnswers"></div>
+                        <form id="gameAsk"><textarea rows="2" maxlength="600" placeholder="问问这句字幕…" aria-label="字幕提问"></textarea><button class="filled">发送</button></form>
+                        <small id="gamePolicy">提问会发送本句、选词与最近两轮对话。</small>
+                    </div>
+                </div>
+            </div>
+            <div id="prefsPage" class="space" hidden>
+                <div class="space-head"><h1>设置</h1></div>
+                <h3>阅读与词汇</h3>
+                <div class="sheet">
+                    <button data-do="font"><b>阅读外观</b><span>字号、行距、主题、词汇着色与语境选义</span></button>
+                    <button data-to="review"><b>复习计划</b><span>每日上限与自动补词</span></button>
+                </div>
+                <h3>听写与服务</h3>
+                <div class="sheet">
+                    <button data-config="overlay"><b>悬浮字幕</b><span>显示器、位置、字号、透明度与学习标注</span></button>
+                    <button data-config="voice"><b>语音识别</b><span>模型、计算设备、复听与背景音乐过滤</span></button>
+                    <button data-config="models"><b>分任务模型</b><span>API 地址、密钥，以及阅读选义、字幕选义、文字和图片问答模型</span></button>
+                </div>
+                <h3>听写快捷键</h3>
+                <div class="sheet keys"><span>学习模式 <kbd>Ctrl + Alt + L</kbd></span><span>悬浮窗 <kbd>Ctrl + Alt + H</kbd></span><span>重播原句 <kbd>Ctrl + Alt + R</kbd></span><span>回听 15 秒 <kbd>Ctrl + Alt + B</kbd></span></div>
+                <small>打开「听写字幕」后生效。关闭听页会停止听写并退出悬浮窗。</small>
+            </div>
+        </div>
+        <header>
+            <div class="brand">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <rect width="36" height="36" rx="9" fill="currentColor" />
+                    <path stroke="#fffdf4" stroke-width="2.5" d="M8 12v12m5-17v20m5-16v19m5-21v16" />
+                    <path stroke="#edbe7d" stroke-width="2.5" d="M28 9v9" /></svg
+                >听页
+            </div>
+            <button id="focusReading" data-icon="focus" aria-label="沉浸阅读" title="沉浸阅读" hidden></button>
+            <button id="shelf" data-icon="books">书架</button
+            ><button id="toc" data-icon="list">目录</button>
+            <strong id="title"></strong>
+            <button id="font" aria-label="阅读设置" title="阅读设置">Aa</button>
+            <button id="vocab" data-icon="bookmark">个人词库</button>
+            <button id="toggle" data-icon="panel" aria-label="精读侧栏" title="精读侧栏"></button>
+        </header>
+        <main>
+            <article>
+                <div class="crumb"><span id="section"></span><span id="chapter"></span>
+                    <form id="pdfTools" hidden>
+                        <input id="pdfPage" type="number" min="1" aria-label="PDF 页码" title="输入页码并按回车" />
+                        <span id="pdfCount"></span>
+                        <button type="button" id="pdfMinus" title="缩小" aria-label="缩小">−</button>
+                        <button type="button" id="pdfFit" title="切换适宽与整页">适宽</button>
+                        <button type="button" id="pdfPlus" title="放大" aria-label="放大">＋</button>
+                        <button type="button" id="pdfCrop" aria-pressed="false" title="拖框截取公式或图表，Esc 取消">框选讲解</button>
+                    </form>
+                </div>
+                <div id="page"></div>
+                <footer>
+                    <button id="prev" data-icon="left" aria-label="上一页"></button>
+                    <input type="range" id="progress" min="0" max="1000" value="0" aria-label="阅读进度" />
+                    <output id="percent">0%</output>
+                    <button id="next" data-icon="right" aria-label="下一页"></button>
+                </footer>
+            </article>
+            <div id="readerSplit" role="separator" tabindex="0" aria-orientation="vertical"
+                 aria-label="调整正文与精读侧栏宽度" aria-controls="page" aria-valuenow="61"
+                 title="拖动调整宽度，双击恢复自动布局"></div>
+            <aside>
+                <div class="asideHead">
+                    <span class="caps">STUDY</span><b>随页精读</b>
+                    <button id="toChat" type="button" hidden></button>
+                    <button id="hide" data-icon="close" aria-label="收起"></button>
+                </div>
+                <div id="hint">单击英文单词查义并自动收藏，或拖选一段原文进行讲解。可在阅读设置中关闭点词自动选义。</div>
+                <section id="selection" hidden>
+                    <div class="pair">
+                        <h1 id="word"></h1>
+                        <button
+                            id="speak" class="audio-cue"
+                            data-icon="sound"
+                            title="朗读选区"
+                            aria-label="朗读选区"
+                        ></button>
+                    </div>
+                    <div id="wordState" role="group" aria-label="标记阅读状态" hidden></div>
+                    <div id="meaning"></div>
+                    <button class="filled" id="save" data-icon="bookmark">加入生词本</button>
+                    <h3 id="sourceLabel">原文</h3>
+                    <img id="cropPreview" alt="即将发送的 PDF 局部截图" hidden />
+                    <small id="cropNotice" hidden></small>
+                    <blockquote id="quote"></blockquote>
+                    <div id="other"></div>
+                    <div class="divider"></div>
+                    <div class="pair">
+                        <b>AI 讲解</b><span id="askStatus" role="status"></span>
+                        <button id="newChat" type="button" hidden>新对话</button>
+                    </div>
+                    <label class="chat-model" hidden>本次对话<select id="chatModel" aria-label="本次讲解模型"></select></label>
+                    <div id="presets" role="group" aria-label="快捷提问，点击直接发送"></div>
+                    <details id="preview">
+                        <summary>查看发送范围</summary>
+                        <label><input id="withPrev" type="checkbox" /> 附上同章前文</label>
+                        <p id="context"></p>
+                        <small>点击快捷问题或「发送」会使用设置中的问答服务。另附选区、问题及本句最近两轮问答和当时的选词。</small>
+                    </details>
+                    <div id="answers" aria-live="polite"></div>
+                    <form id="ask">
+                        <textarea
+                            id="question"
+                            maxlength="600"
+                            rows="2"
+                            placeholder="解释这里的意思和用法"
+                        ></textarea>
+                        <button class="filled" id="send" data-icon="send">发送</button>
+                    </form>
+                    <small id="aiNote"></small>
+                </section>
+            </aside>
+        </main>
+        <dialog id="popup">
+            <div class="pair">
+                <h2 id="heading"></h2>
+                <button id="close" data-icon="close" aria-label="关闭"></button>
+            </div>
+            <div id="pasteForm" hidden>
+                    <input id="pasteTitle" aria-label="标题" maxlength="100" placeholder="标题（可选）" /><textarea
+                        id="pasteBody" aria-label="正文"
+                        rows="6"
+                        placeholder="在这里粘贴正文"
+                    ></textarea
+                    ><button id="readPaste" class="filled">开始阅读</button>
+            </div>
+            <div id="chapters" hidden></div>
+            <div id="settings" hidden>
+                <div id="pdfOptions" hidden>
+                    <label><input type="checkbox" id="pdfFilterMath" /> 过滤公式符号与变量</label>
+                    <small>仅对本书生效。点到疑似公式时跳过查词，词汇统计也会跳过。仍可拖选文字或框选讲解。</small>
+                    <label><input type="checkbox" id="pdfAutoCollect" /> 本书点词自动收藏</label>
+                    <small>关闭后依然可以查词，点「加入生词本」才收藏。</small>
+                </div>
+                <label><input type="checkbox" data-word-colors id="wordColors" /> 正文按阅读状态着色</label>
+                <div class="word-legend"><span data-group="known">已掌握 / 已忽略</span><span data-group="studying">在学</span><span data-group="other">其余词</span></div>
+                <label><input type="checkbox" id="autoSense" /> 点词时自动用问答 API 选义</label>
+                <small>可在「设置 → 分任务模型」指定阅读选义模型。仅发送选词、原句和候选释义，可能产生费用。请求失败时尝试本地 4B，批量分析始终离线。</small>
+                <label
+                    >字号 <output id="sizeLabel"></output><input type="range" id="size" min="16" max="42"
+                /></label>
+                <label
+                    >行距 <output id="lineLabel"></output
+                    ><input type="range" id="line" min="1.3" max="2.3" step=".1"
+                /></label>
+                <label
+                    >字体<select id="family">
+                        <option value="serif">Georgia · 衬线</option>
+                        <option value="sans">Segoe UI · 无衬线</option>
+                    </select></label
+                >
+                <div class="pair">
+                    <button data-theme="paper">纸白</button><button data-theme="sage">青瓷</button
+                    ><button data-theme="night">夜间</button>
+                </div>
+            </div>
+            <div id="notebook" hidden></div>
+        </dialog>
+        <dialog id="illustration" aria-label="牛津词典图解"></dialog>
+        <input id="file" type="file" accept=".txt,.epub,.pdf" hidden />
+        <div id="toast" role="status" hidden></div>
+    </body>
+</html>
